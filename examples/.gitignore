@@ -1,0 +1,6 @@
+*.nex
+*.tap
+*.bin
+*.sym
+*.map
+*.o

@@ -1,22 +1,51 @@
 # specnext-dev
 
-> **Early version** — work in progress, expect breaking changes.
+> **Unstable / ZX Spectrum Next variant** - this is very early stage software. Things may not work or may behave unstably.
+> Significant breaking changes should be expected at any time. **Use at your own risk.**
 
-Development environment for ZX Spectrum Next — Z80N assembly and C, ZEsarUX/CSpect emulators, tape and NEX file tools. Supports ZX Spectrum Next and N-GO.
+Development environment for ZX Spectrum Next - Z80N assembly and C, ZEsarUX/CSpect emulators, tape and NEX file tools. Supports ZX Spectrum Next and N-GO.
 
 ## Structure
 
 ```
 specnext-dev/
-├── .env               — local configuration (git-ignored, copy from .env.dist)
-├── .env.dist          — configuration template
+├── .env                  - local configuration (git-ignored, copy from .env.dist)
+├── .env.dist             - configuration template
 ├── .gitignore
 ├── LICENSE
-├── setup-specnext-dev.sh — install all tools (Linux Mint / Ubuntu / Debian)
-└── Makefile           — build and run projects
+├── setup-specnext-dev.sh - install all tools (Linux Mint / Ubuntu / Debian)
+├── Makefile              - build and run projects
+└── examples/             - ready-to-run examples to verify the setup
+    ├── Makefile
+    ├── hello-asm/        - Hello World in Z80N assembly (sjasmplus → .nex)
+    │   └── main.asm
+    └── hello-c/          - Hello World in C (z88dk +zxn → .tap)
+        └── main.c
 ```
 
-Projects live separately in `~/Projects/specnext-projects/` — each as its own git repository.
+Projects live separately in `~/Projects/specnext-projects/` - each as its own git repository.
+
+## Examples
+
+The `examples/` directory contains minimal working programs to verify your setup.
+
+```bash
+cd examples
+
+make hello-asm      # build assembly example  → hello-asm/main.nex
+make hello-c        # build C example         → hello-c/main.tap
+
+make run-asm        # build and launch hello-asm in ZEsarUX
+make run-c          # build and launch hello-c in ZEsarUX
+
+make                # build all examples
+make clean          # remove all build artifacts
+```
+
+| Example     | Language | Toolchain          | Output       | What it does                    |
+|-------------|----------|--------------------|--------------|----------------------------------|
+| hello-asm   | Z80N ASM | sjasmplus          | main.nex     | Prints text via ROM, hangs after |
+| hello-c     | C        | z88dk (+zxn)       | main.tap     | printf via z88dk stdio, hangs after |
 
 ## Languages
 
@@ -26,7 +55,7 @@ Projects live separately in `~/Projects/specnext-projects/` — each as its own 
 | C         | z88dk (+zxn target)  | .tap         |
 | C         | SDCC (z80 backend)   | .tap / .bin  |
 
-The Makefile auto-detects the project type — if `main.asm` is present it uses sjasmplus, if `main.c` is present it uses z88dk.
+The Makefile auto-detects the project type - if `main.asm` is present it uses sjasmplus, if `main.c` is present it uses z88dk.
 
 ## Quick start
 
@@ -36,7 +65,7 @@ The Makefile auto-detects the project type — if `main.asm` is present it uses 
 ./setup-specnext-dev.sh
 ```
 
-Installs: sjasmplus, z88dk, SDCC, ZEsarUX, bas2tap, bin2tap, DeZog (VS Code).
+Installs: sjasmplus, z88dk, SDCC, ZEsarUX, bas2tap, bin2tap, DeZog (Visual Studio Code).
 
 Tools are installed in three locations:
 
@@ -47,7 +76,7 @@ Tools are installed in three locations:
 | `~/.local/bin/`     | compiled binaries and wrappers                             |
 
 > **Note:** CSpect, Vortex Tracker II and the official Next SD image/ROMs
-> require manual download — see links below.
+> require manual download - see links below.
 
 ### 2. Configure
 
@@ -102,19 +131,19 @@ make list                             # list available projects
 | cspect       | Spectrum Next emulator via .NET (manual download)       | https://dailly.blogspot.com/                     |
 | bas2tap      | BASIC to TAP file converter                             | https://github.com/speccytools/bas2tap            |
 | bin2tap      | Binary to TAP file converter                            | https://github.com/speccytools/bin2tap            |
-| DeZog        | VS Code debugger extension for Z80 (maziac.dezog)       | https://github.com/maziac/DeZog                  |
+| DeZog        | Visual Studio Code debugger extension for Z80 (maziac.dezog)       | https://github.com/maziac/DeZog                  |
 | Vortex Tracker II | AY music tracker (manual download)                 | https://github.com/ivanpirog/vortextracker       |
 
-## VS Code Extensions
+## Visual Studio Code Extensions (suggested)
 
-| Extension        | Description                                              | ID                        |
-|------------------|----------------------------------------------------------|---------------------------|
-| DeZog            | Z80 debugger with ZEsarUX/CSpect integration             | maziac.dezog              |
-| Z80 Assembly     | Z80/Z80N syntax highlighting and snippets                | maziac.z80-asm-meter      |
-| sjasmplus        | sjasmplus syntax highlighting                            | theNestruo.z80-asm        |
-| Z80 Macro-Assembler | Language support for sjasmplus                        | mborik.z80-macroasm       |
-| Hex Editor       | View and edit binary files (.nex, .tap, .bin)            | ms-vscode.hexeditor       |
-| GitLens          | Enhanced git integration                                 | eamodio.gitlens           |
+| Extension           | Description                                           | ID                     | Link                                                                              |
+|---------------------|-------------------------------------------------------|------------------------|-----------------------------------------------------------------------------------|
+| DeZog               | Z80 debugger with ZEsarUX/CSpect integration          | maziac.dezog           | https://marketplace.visualstudio.com/items?itemName=maziac.dezog                  |
+| Z80 Assembly        | Z80/Z80N syntax highlighting and snippets             | maziac.z80-asm-meter   | https://marketplace.visualstudio.com/items?itemName=maziac.z80-asm-meter          |
+| sjasmplus           | sjasmplus syntax highlighting                         | theNestruo.z80-asm     | https://marketplace.visualstudio.com/items?itemName=theNestruo.z80-asm            |
+| Z80 Macro-Assembler | Language support for sjasmplus                        | mborik.z80-macroasm    | https://marketplace.visualstudio.com/items?itemName=mborik.z80-macroasm           |
+| Hex Editor          | View and edit binary files (.nex, .tap, .bin)         | ms-vscode.hexeditor    | https://marketplace.visualstudio.com/items?itemName=ms-vscode.hexeditor           |
+| GitLens             | Enhanced git integration                              | eamodio.gitlens        | https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens               |
 
 Install all at once:
 
@@ -127,11 +156,37 @@ code --install-extension ms-vscode.hexeditor
 code --install-extension eamodio.gitlens
 ```
 
+## File Formats
+
+| Format | Description                                              | ZEsarUX | CSpect |
+|--------|----------------------------------------------------------|---------|--------|
+| .nex   | ZX Spectrum Next executable — preferred format for Next  | yes     | yes    |
+| .tap   | Tape image — classic Spectrum format, widely supported   | yes     | yes    |
+| .tzx   | Tape image with timing data — more accurate than .tap    | yes     | yes    |
+| .sna   | Snapshot — 48K/128K memory state dump                    | yes     | yes    |
+| .z80   | Snapshot — alternative format, supports 128K             | yes     | yes    |
+| .szx   | Snapshot — extended format with Next state support       | yes     | yes    |
+| .dsk   | Disk image — +3 disk format                              | yes     | yes    |
+| .mdr   | Microdrive cartridge image                               | yes     | no     |
+| .nxd   | Next SD card image                                       | yes     | yes    |
+
+> `.nex` is the recommended output format for Spectrum Next projects — it supports Next-specific features like layers, sprites and extended memory.
+
+## Where to get the hardware
+
+| Device          | Description                                              | Link                                        |
+|-----------------|----------------------------------------------------------|---------------------------------------------|
+| ZX Spectrum Next | Official FPGA-based Spectrum Next (Issue 2)             | https://www.specnext.com/                   |
+| N-GO            | Alternative Spectrum Next compatible board               | https://www.bytedelight.com/                |
+| Kickstarter archive | Original campaign page (for reference)              | https://www.kickstarter.com/projects/spectrumnext/zx-spectrum-next |
+
+> The ZX Spectrum Next is produced in limited runs — check the official site and community forums for availability.
+
 ## Contributing
 
-Feel free to use this, copy it, hack it, break it, fix it — do whatever you want with it. I hope it saves you some time getting started on Spectrum Next.
+Feel free to use this, copy it, hack it, break it, fix it - do whatever you want with it. I hope it saves you some time getting started on Spectrum Next.
 
-If you run into a bug, have an idea for improvement, or just want to share what you built with it — drop me a line. All feedback welcome.
+If you run into a bug, have an idea for improvement, or just want to share what you built with it - drop me a line. All feedback welcome.
 
 pawel.jelonek [at] gmail [dot] com
 
@@ -148,8 +203,8 @@ pawel.jelonek [at] gmail [dot] com
 
 ## License
 
-MIT — see [LICENSE](LICENSE)
+MIT - see [LICENSE](LICENSE)
 
 ## Author
 
-**Paweł Jelonek** — pawel.jelonek [at] gmail [dot] com
+**Paweł Jelonek** - pawel.jelonek [at] gmail [dot] com
